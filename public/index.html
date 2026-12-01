@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP Lens — Solana LP Position Planner</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🔍 LP Lens</h1>
+  <p class="sub">Solana LP position planner — impermanent loss, fee estimates &amp; risk flags from live onchain data.</p>
+  <p class="attr">Data by CoinGecko API</p>
+</header>
+
+<main>
+  <section class="card" id="controls">
+    <div class="row">
+      <label>Deposit (USD)
+        <input id="deposit" type="number" min="10" step="10" value="1000">
+      </label>
+      <label>Lookback
+        <select id="window">
+          <option value="7">7 days</option>
+          <option value="30" selected>30 days</option>
+          <option value="90">90 days</option>
+        </select>
+      </label>
+      <label>Pool fee tier (assumption — edit it)
+        <select id="feeTier">
+          <option value="0.0005">0.05%</option>
+          <option value="0.0025" selected>0.25%</option>
+          <option value="0.01">1%</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <input id="poolAddress" type="text" placeholder="Or paste a Solana pool address…" spellcheck="false">
+      <button id="loadPoolBtn">Analyse pool</button>
+    </div>
+    <p class="hint">Paper only — no trading, no wallet, no real money. Fee income is an <b>estimate</b>: 24h volume × fee tier × your share of the pool. Scores, labels and decisions are computed by LP Lens, not CoinGecko fields.</p>
+    <p id="status" class="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>Trending Solana pools</h2>
+    <div id="poolList" class="pool-list"><p class="muted">Loading pools…</p></div>
+  </section>
+
+  <section class="card hidden" id="result">
+    <h2 id="poolName">Pool</h2>
+    <p class="muted" id="poolMeta"></p>
+    <p class="attr">Data by CoinGecko API</p>
+
+    <div class="grid" id="kpis"></div>
+
+    <h3>LP vs HODL over the window</h3>
+    <canvas id="chart" width="720" height="260"></canvas>
+    <p class="muted small">Lines use real daily closes. LP line includes estimated fees accrued so far. HODL = same deposit split 50/50 and held.</p>
+
+    <h3>Risk flags</h3>
+    <ul id="risks" class="risks"></ul>
+
+    <h3>How the numbers are computed</h3>
+    <pre id="formula" class="formula"></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Data by CoinGecko API · LP Lens is a hackathon demo (Long Tail, Trading &amp; Financial Markets track). Not financial advice. Fee estimates assume the selected fee tier applies to all volume; real pools differ.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

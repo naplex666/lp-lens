@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2"},"description":"Solana LP position planner — impermanent loss, fee estimates and risk flags from live CoinGecko onchain data. Paper only.","license":"MIT","main":"server.js","name":"lp-lens","scripts":{"start":"node server.js"},"version":"1.0.0"}
