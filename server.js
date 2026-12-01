@@ -43,6 +43,9 @@ app.get('/api/coingecko/*', async (req, res) => {
 
 app.get('/api/health', (req, res) => res.json({ ok: true, keyConfigured: Boolean(API_KEY) }));
 
-app.listen(PORT, () => {
-  console.log(`LP Lens listening on http://localhost:${PORT}`);
-});
+module.exports = app;
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`LP Lens listening on http://localhost:${PORT}`);
+  });
+}

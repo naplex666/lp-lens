@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/api/coingecko/:path*", "destination": "/api/index" }]
+}

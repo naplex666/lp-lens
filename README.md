@@ -22,6 +22,12 @@ The server proxies CoinGecko calls (`/api/coingecko/*`) so the key stays
 server-side and never appears in frontend code. The frontend is vanilla
 HTML/CSS/JS in `public/` — no build step.
 
+## Deploy (Vercel, free)
+
+The repo includes a Vercel adapter (`api/index.js` + `vercel.json`): import
+the repo in Vercel, set the `COINGECKO_API_KEY` environment variable to your
+CoinGecko API key, and deploy. No other config is needed.
+
 ## What it does
 
 1. **Pool picker** — trending Solana pools plus a megafilter screen
