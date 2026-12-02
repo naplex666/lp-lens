@@ -108,6 +108,9 @@ function renderPools() {
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
+// Re-analyse live when the inputs change (lookback / deposit / fee tier).
+['window', 'deposit', 'feeTier'].forEach(id => $(id).addEventListener('change', () => { if (selected) analyseSelected(); }));
+
 $('loadPoolBtn').addEventListener('click', () => {
   const addr = $('poolAddress').value.trim();
   if (!addr) { setStatus('Paste a Solana pool address first, or pick a trending pool.', true); return; }
